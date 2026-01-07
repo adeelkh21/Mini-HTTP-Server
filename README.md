@@ -11,6 +11,14 @@ A lightweight multi-threaded HTTP web server built with Python demonstrating cor
 - Visit the home page and click "View Monitoring Logs" to see server logs in real time.
 - Logs are also returned as JSON at `http://localhost:8080/api/logs`.
 
+## Screenshots
+
+### Home Page
+![Home Page](www/images/Home.png)
+
+### Live Monitoring Logs
+![Live Monitoring](www/images/LiveMonitoring.png)
+
 ## Project by
 Muhammad Adeel
 
