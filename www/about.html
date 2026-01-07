@@ -1,0 +1,257 @@
+<!-- www/about.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About - Mini HTTP Web Server</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="particles-container" id="particles"></div>
+    <div class="gradient-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="glassmorphic-nav">
+        <div class="nav-container">
+            <div class="brand">
+                <div class="brand-icon">⚡</div>
+                <span class="brand-title">Mini HTTP Server</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">
+                    <span class="nav-icon">🏠</span>
+                    <span>Home</span>
+                </a>
+                <a href="about.html" class="nav-link active">
+                    <span class="nav-icon">📖</span>
+                    <span>About</span>
+                </a>
+            </div>
+            <button class="theme-toggle" id="themeToggle">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section hero-small">
+        <div class="hero-content animate-fade-in">
+            <h1 class="hero-title">
+                <span class="gradient-text">About</span> This Server
+            </h1>
+            <p class="hero-subtitle">
+                A teaching-focused project demonstrating core OS concepts through a real, working web server
+            </p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Architecture Overview -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="section-icon">⚙️</span>
+                    How It Works
+                </h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker">1</div>
+                    <div class="timeline-content">
+                        <h3>Socket Listening</h3>
+                        <p>The server creates a TCP socket and listens on <code class="inline-code">port 8080</code> for incoming connections</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">2</div>
+                    <div class="timeline-content">
+                        <h3>Request Reception</h3>
+                        <p>When a browser connects, it sends an HTTP request like <code class="inline-code">GET /index.html HTTP/1.1</code></p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">3</div>
+                    <div class="timeline-content">
+                        <h3>Path Parsing</h3>
+                        <p>The server parses the request and maps the path to a file in the <code class="inline-code">www/</code> directory</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">4</div>
+                    <div class="timeline-content">
+                        <h3>File Reading</h3>
+                        <p>If the file exists, it's read from disk with proper MIME type detection</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">5</div>
+                    <div class="timeline-content">
+                        <h3>Response & Logging</h3>
+                        <p>The file is sent back with HTTP headers, and the request is logged to the console</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- OS Concepts Deep Dive -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="section-icon">🖥️</span>
+                    Operating System Concepts
+                </h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="accordion">
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        <span class="accordion-icon">📁</span>
+                        <span>File Access & I/O Operations</span>
+                        <span class="accordion-arrow">▼</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p>The server demonstrates file system operations by reading static files (HTML, CSS, images) from disk and serving them via HTTP. It uses Python's built-in file I/O to read binary and text files, showcasing how operating systems manage file access, permissions, and data transfer.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        <span class="accordion-icon">🔄</span>
+                        <span>Client-Server Architecture</span>
+                        <span class="accordion-arrow">▼</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p>This project implements the classic client-server model where the browser acts as the client sending HTTP requests, and our Python application acts as the server processing those requests and sending responses. This demonstrates inter-process communication and network protocols.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        <span class="accordion-icon">🧵</span>
+                        <span>Multi-Threading & Concurrency</span>
+                        <span class="accordion-arrow">▼</span>
+                    </button>
+                    <div class="accordion-content">
+                        <p>Each incoming connection is handled in its own thread, allowing the server to serve multiple clients simultaneously. This demonstrates thread creation, management, and how operating systems schedule and execute concurrent tasks without blocking.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Learning Outcomes -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="section-icon">🎓</span>
+                    What You'll Learn
+                </h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="grid-2">
+                <div class="glass-card hover-lift">
+                    <div class="learning-icon">🌐</div>
+                    <h3>HTTP Protocol</h3>
+                    <ul class="learning-list">
+                        <li>Request/Response structure</li>
+                        <li>HTTP methods (GET, POST)</li>
+                        <li>Status codes and headers</li>
+                        <li>MIME types and content negotiation</li>
+                    </ul>
+                </div>
+                <div class="glass-card hover-lift">
+                    <div class="learning-icon">🔌</div>
+                    <h3>Socket Programming</h3>
+                    <ul class="learning-list">
+                        <li>TCP/IP socket creation</li>
+                        <li>Binding and listening</li>
+                        <li>Accept and handle connections</li>
+                        <li>Data transmission over network</li>
+                    </ul>
+                </div>
+                <div class="glass-card hover-lift">
+                    <div class="learning-icon">⚡</div>
+                    <h3>Concurrency</h3>
+                    <ul class="learning-list">
+                        <li>Thread creation and management</li>
+                        <li>Parallel request handling</li>
+                        <li>Resource synchronization</li>
+                        <li>Deadlock prevention</li>
+                    </ul>
+                </div>
+                <div class="glass-card hover-lift">
+                    <div class="learning-icon">🛡️</div>
+                    <h3>Security</h3>
+                    <ul class="learning-list">
+                        <li>Directory traversal prevention</li>
+                        <li>Input validation</li>
+                        <li>Safe file path handling</li>
+                        <li>Error handling best practices</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Goals -->
+        <section class="section">
+            <div class="glass-card highlight-card">
+                <div class="card-glow"></div>
+                <div class="card-icon">🎯</div>
+                <h2 class="card-title">Project Vision</h2>
+                <p class="card-text">
+                    The goal of this mini HTTP server is to demonstrate that you can build a fully functional 
+                    web server <strong>without relying on heavy frameworks</strong>. By using low-level sockets 
+                    and threads, the project makes underlying OS concepts highly visible and easy to understand. 
+                    It bridges the gap between theoretical operating system concepts and practical, real-world application.
+                </p>
+            </section>
+
+        <!-- Creator Section -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="section-icon">👨‍💻</span>
+                    Project Creator
+                </h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="team-grid" style="justify-content: center;">
+                <div class="team-card">
+                    <div class="team-card-avatar">MA</div>
+                    <h3>Muhammad Adeel</h3>
+                    <p class="team-card-id">Developer</p>
+                    <div class="team-card-role">Full Stack Developer</div>
+                </div>
+            </div>
+            <div class="glass-card">
+                <p class="text-center">
+                    Designed and implemented the server architecture, created responsive web interfaces, 
+                    and documented how operating system concepts are applied in real-world applications.
+                </p>
+            </div>
+        </section>
+
+        <!-- Back to Home -->
+        <div class="text-center">
+            <a href="index.html" class="btn btn-primary">
+                <span>← Back to Home</span>
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 Mini HTTP Web Server Project</p>
+            <p class="footer-subtitle">Built with  by Muhammad Adeel</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

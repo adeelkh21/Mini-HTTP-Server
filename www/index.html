@@ -1,0 +1,332 @@
+<!-- www/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini HTTP Web Server - Modern Architecture</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="particles-container" id="particles"></div>
+    <div class="gradient-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="glassmorphic-nav">
+        <div class="nav-container">
+            <div class="brand">
+                <div class="brand-icon">⚡</div>
+                <span class="brand-title">Mini HTTP Server</span>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active">
+                    <span class="nav-icon">🏠</span>
+                    <span>Home</span>
+                </a>
+                <a href="about.html" class="nav-link">
+                    <span class="nav-icon">📖</span>
+                    <span>About</span>
+                </a>
+            </div>
+            <button class="theme-toggle" id="themeToggle">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <div class="hero-content animate-fade-in">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                Server Status: Online
+            </div>
+            <h1 class="hero-title">
+                <span class="gradient-text">Mini HTTP</span>
+                <span class="typing-cursor">Web Server</span>
+            </h1>
+            <p class="hero-subtitle">
+                A Lightweight, Multi-Threaded Web Server Built with Pure Python
+            </p>
+            <div class="tech-stack">
+                <div class="tech-badge">
+                    <span class="tech-icon">🐍</span>
+                    Python
+                </div>
+                <div class="tech-badge">
+                    <span class="tech-icon">🔌</span>
+                    Sockets
+                </div>
+                <div class="tech-badge">
+                    <span class="tech-icon">⚙️</span>
+                    Threading
+                </div>
+                <div class="tech-badge">
+                    <span class="tech-icon">🌐</span>
+                    Client-Server
+                </div>
+            </div>
+            <div class="hero-actions">
+                <button class="btn btn-primary" onclick="scrollToSection('overview')">
+                    <span>Explore Project</span>
+                    <span class="btn-arrow">→</span>
+                </button>
+                <button class="btn btn-secondary" onclick="scrollToSection('logs')">
+                    <span>View Monitoring Logs</span>
+                </button>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Stats Bar -->
+        <section class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-content">
+                    <div class="stat-value" data-count="100">0</div>
+                    <div class="stat-label">Active Connections</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-content">
+                    <div class="stat-value" data-count="1523">0</div>
+                    <div class="stat-label">Requests Served</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⚡</div>
+                <div class="stat-content">
+                    <div class="stat-value"><span data-count="99">0</span>%</div>
+                    <div class="stat-label">Uptime</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🚀</div>
+                <div class="stat-content">
+                    <div class="stat-value"><span data-count="15">0</span>ms</div>
+                    <div class="stat-label">Avg Response</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Overview -->
+        <section class="section" id="overview">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="section-icon">📋</span>
+                    Project Overview
+                </h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="glass-card highlight-card">
+                <div class="card-glow"></div>
+                <p class="card-text">
+                    This project implements a <strong>complete HTTP server</strong> using raw Python sockets.
+                    It listens on <code class="inline-code">port 8080</code>, accepts requests from any web browser, 
+                    and serves static files (HTML, CSS, and images) from the <code class="inline-code">www/</code> directory. 
+                    The browser itself acts as the graphical user interface, requiring no additional GUI framework.
+                </p>
+            </div>
+        </section>
+
+        <!-- Team & Features Grid -->
+        <section class="section">
+            <div class="grid-2">
+                <div class="glass-card hover-lift">
+                    <div class="card-icon">�‍💻</div>
+                    <h3 class="card-title">Project Creator</h3>
+                    <div class="team-list">
+                        <div class="team-member">
+                            <div class="member-avatar">MA</div>
+                            <div class="member-info">
+                                <div class="member-name">Muhammad Adeel</div>
+                                <div class="member-id">Developer</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card hover-lift">
+                    <div class="card-icon">✨</div>
+                    <h3 class="card-title">Key Features</h3>
+                    <ul class="feature-list">
+                        <li class="feature-item">
+                            <span class="feature-check">✓</span>
+                            <div>
+                                <strong>Multi-threaded</strong>
+                                <p>Each connection handled in parallel thread</p>
+                            </div>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-check">✓</span>
+                            <div>
+                                <strong>Static Content</strong>
+                                <p>Serves HTML, CSS, images seamlessly</p>
+                            </div>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-check">✓</span>
+                            <div>
+                                <strong>Request Logging</strong>
+                                <p>Real-time monitoring of all requests</p>
+                            </div>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-check">✓</span>
+                            <div>
+                                <strong>Security First</strong>
+                                <p>Prevents directory traversal attacks</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- OS Concepts -->
+        <section class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="section-icon">🖥️</span>
+                    Operating System Concepts
+                </h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="grid-3">
+                <div class="concept-card">
+                    <div class="concept-icon">📁</div>
+                    <h3>File Access</h3>
+                    <p>Reading files from disk and sending them as HTTP responses with proper MIME types</p>
+                    <div class="concept-progress">
+                        <div class="progress-bar" style="--progress: 100%"></div>
+                    </div>
+                </div>
+                <div class="concept-card">
+                    <div class="concept-icon">🔄</div>
+                    <h3>Client-Server Model</h3>
+                    <p>Browser acts as client, Python program as server, communicating via HTTP protocol</p>
+                    <div class="concept-progress">
+                        <div class="progress-bar" style="--progress: 100%"></div>
+                    </div>
+                </div>
+                <div class="concept-card">
+                    <div class="concept-icon">🧵</div>
+                    <h3>Multi-Threading</h3>
+                    <p>Using Python threads to handle multiple client connections simultaneously</p>
+                    <div class="concept-progress">
+                        <div class="progress-bar" style="--progress: 100%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Start Guide -->
+        <section class="section" id="demo">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="section-icon">🚀</span>
+                    Quick Start Guide
+                </h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="glass-card">
+                <div class="steps-container">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Navigate to Project Directory</h4>
+                            <div class="code-block">
+                                <code>cd /path/to/project</code>
+                                <button class="copy-btn" onclick="copyCode(this)">📋</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Start the Server</h4>
+                            <div class="code-block">
+                                <code>python server.py</code>
+                                <button class="copy-btn" onclick="copyCode(this)">📋</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Open in Browser</h4>
+                            <div class="code-block">
+                                <code>http://localhost:8080</code>
+                                <button class="copy-btn" onclick="copyCode(this)">📋</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="info-box">
+                    <span class="info-icon">💡</span>
+                    <p>All incoming requests will be logged in the server console in real-time!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Server Logs Section -->
+        <section class="section" id="logs">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <span class="section-icon">📜</span>
+                    Live Server Logs
+                </h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="glass-card">
+                <div class="logs-header">
+                    <div class="logs-status">
+                        <span class="status-dot"></span>
+                        <span>Live Monitoring</span>
+                    </div>
+                    <div class="logs-controls">
+                        <button class="btn-icon" onclick="refreshLogs()" title="Refresh Logs">
+                            <span class="refresh-icon">🔄</span>
+                        </button>
+                        <button class="btn-icon" onclick="clearLogsDisplay()" title="Clear Display">
+                            <span>🗑️</span>
+                        </button>
+                        <button class="btn-icon" onclick="toggleAutoRefresh()" id="autoRefreshBtn" title="Toggle Auto-Refresh">
+                            <span>⏸️</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="logs-container" id="logsContainer">
+                    <div class="logs-loading">
+                        <div class="spinner"></div>
+                        <p>Loading server logs...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 Mini HTTP Web Server Project</p>
+            <p class="footer-subtitle">Built with ❤️ by Muhammad Adeel</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
